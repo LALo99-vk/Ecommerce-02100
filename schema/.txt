@@ -1,0 +1,10 @@
+ "name" : "SunScreen",
+  "description" : "Helps your skin ans proect from the sun and keeps you white",
+  "imageUrl" : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPxJCKO5KGy_36mFx2WC9lwLzJrvrcTTMxmA&s",
+  "price" : "600",
+  "category" : "Skin Products"
+
+
+
+   "name" : "Skincare",
+  "description" : "evey skincare product from every brancd should be present here"
