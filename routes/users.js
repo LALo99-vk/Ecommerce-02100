@@ -107,7 +107,7 @@ userRouter.post("/cart", userMiddleware , async(req,res) => {
     if(existingItem) {
         existingItem.quantity += quantity;
     }else {
-        console.log("Pushing new item"); // debug
+        console.log("Pushing new item"); // debug code 
         cartExist.items.push({
             productId,
             quantity
