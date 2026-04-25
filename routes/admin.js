@@ -7,7 +7,6 @@ const {categoryModel} = require("../schema/db")
 
 const {adminMiddleware} = require("../middlewares/authentication")
 
-console.log(typeof adminMiddleware); // should print "function", not "undefined" or "object"
 
 adminRouter.post("/products", adminMiddleware , async (req,res) => {
 
@@ -64,6 +63,34 @@ adminRouter.delete("/products/:id", adminMiddleware , async(req,res) => {
     res.status(200).json({message : "SUCCESFULLY DELETED"})
 }catch(err){
     res.status(404).json({message :  err})
+}
+
+
+})
+
+adminRouter.put("/products/:id" , adminMiddleware , async(req,res) => {
+    
+    const productId = req.params.id;
+try {
+    const {name , description , price , imageUrl ,category} = req.body;
+
+    const productUpdate = await productModel.findByIdAndUpdate(productId,{
+        name : name ,
+        description : description,
+        price : price,
+        imageUrl : imageUrl,
+        category : category,
+        new: true 
+
+    })
+
+    if(productUpdate){
+        return res.status(200).json({message : "upated the product details succesfully"})
+    }
+}
+catch(err){
+    res.status(404).json({error : err})
+
 }
 
 

@@ -3,6 +3,9 @@ const express = require("express")
 const {userModel} = require("../schema/db")
 const {adminModel} = require("../schema/db")
 
+const {limiter} = require("../middlewares/rateLimiting")
+
+
 const {userMiddleware} = require("../middlewares/authentication")
 
 const bcrypt = require('bcrypt');
@@ -11,6 +14,7 @@ const {z} = require("zod")
 const jwt  = require("jsonwebtoken")
 const JWT_SECRET_USER =  process.env.JWT_SECRET_USER
 const JWT_SECRET_ADMIN = process.env.JWT_SECRET_ADMIN
+const JWT_SECRET_RECOVERY = process.env.JWT_SECRET_RECOVERY
 
 const cookieParser = require("cookie-parser")
 
@@ -79,7 +83,7 @@ authRouter.post("/register" , async (req,res) => {
 })
 
 
-authRouter.post("/login" , async(req,res) => {
+authRouter.post("/login" , /*limiter */ async(req,res) => {
 
     const {email , password } = req.body
 
@@ -138,13 +142,58 @@ authRouter.post("/verify" , userMiddleware, async(req,res) => {
 })
 
 
-authRouter.post("/forgot-password", (req,res) => {
+authRouter.post("/forgot-password", async(req,res) => {
+
+    const {email} = req.body;
+    try{
+    const userExist = await userModel.findOne({
+        email : email
+    })
+
+    if(!userExist){
+        return res.status(400).json({message : "sorry you arent registered "})
+    }
+
+    const resetToken = jwt.sign({
+        id : userExist._id,
+        email : userExist.email,
+        name : userExist.firstName
+    },JWT_SECRET_RECOVERY , { expiresIn: "30m" });
+
+    res.status(200).json({message : ` heres your token ${resetToken}`})
+}catch(err) {
+    res.status(403).json({error : err})
+}
 
 
 })
 
 
-authRouter.post("/reset-password", (req,res) => {
+authRouter.post("/reset-password", async(req,res) => {
+
+    const {token , newpassword } = req.body;
+    console.log(token)
+ 
+
+    const tokenValidn = jwt.verify(token , JWT_SECRET_RECOVERY)
+
+    const {id , email , name } =  tokenValidn
+    console.log(id)
+    console.log(email)
+
+
+    const userExist = await userModel.findById(id)
+
+    if(!userExist || userExist.email != email){
+        return res.status(400).json({message : "INVALID TOKEN "})
+    }
+    
+    const NewHashedPassword =  await bcrypt.hash(newpassword , 5)
+    await userModel.findByIdAndUpdate(id,{password : NewHashedPassword})
+
+    res.json({ message: "Password reset successfully" });
+
+
 
 })
 

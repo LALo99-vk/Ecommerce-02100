@@ -1,4 +1,7 @@
 const express = require("express")
+const Fuse = require("fuse.js");
+
+
 
 
 const {productModel} = require("../schema/db")
@@ -17,7 +20,7 @@ productRouter.get("/" , async(req ,res) => {
 productRouter.get("/search" , async(req,res) => {
     
     try{
-    const {category , minPrice , maxPrice , ratings,Search} = req.query;
+    const {category , minPrice , maxPrice , ratings, search} = req.query;
 
     const filters = {};
 
@@ -44,13 +47,26 @@ productRouter.get("/search" , async(req,res) => {
         filters.rating = {$gte : Number(ratings)}
     }
 
-    if(Search){
-        filters.name = {$regex : Search,
-            $options : "i"
-        };
+    const allProducts = await productModel.find({})
+
+    if(search){
+
+        const fuse = new Fuse(allProducts , {
+            keys : ["name"],
+            threshold : 0.4
+        })
+        const result = fuse.search(search);
+        const fuzzyProducts = result.map(r => r.item);
+
+
+        // filters.name = {$regex : search,
+        //     $options : "i"
+        // };
+
+        return res.status(200).json({ products: fuzzyProducts });
+
+
     }
-
-
     const filteredProduct  = await productModel.find(filters)
 
     res.status(200).json({RequiredProduct : filteredProduct})
@@ -59,6 +75,26 @@ productRouter.get("/search" , async(req,res) => {
 }
 
 }) 
+
+
+productRouter.get("/category/:categoryId" , async(req,res) => {
+
+    const categoryId = req.params.categoryId
+    console.log(categoryId)
+
+    try{
+        
+    const catId = await categoryModel.findById({
+        _id : categoryId 
+    })
+
+    res.status(200).json({category : catId})
+}
+catch(err) {
+    res.status(403).json({error : err})
+}
+});
+
 
 
 module.exports = {

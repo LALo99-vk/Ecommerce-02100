@@ -35,7 +35,6 @@ const categorySchema = new mongoose.Schema({
 })
 
 
-
 const addressSchema = new mongoose.Schema({
     userID : {
         type : mongoose.Schema.Types.ObjectId,
@@ -59,6 +58,7 @@ const cartSchema  = new mongoose.Schema({
         ref : 'User',
         required : true
     },
+    items : [{
     productId :  {
         type : mongoose.Schema.Types.ObjectId,
         ref : "Product",
@@ -67,6 +67,7 @@ const cartSchema  = new mongoose.Schema({
     quantity : {type : Number,
         min : 1
     },
+}],
     createdAt: {
     type: Date,
     default: Date.now

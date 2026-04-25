@@ -37,6 +37,10 @@ app.get("/allUsers" , async(req,res) => {
 
 })
 
+app.get("/" , (req,res)=> {
+    res.send("hello ")
+})
+
 
 app.listen(PORT, () => {
     console.log(`server running on http://localhost:${PORT}` )
