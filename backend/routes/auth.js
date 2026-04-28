@@ -66,7 +66,7 @@ authRouter.post("/register" , async (req,res) => {
     try {
 
     const HashedPassword =  await bcrypt.hash(password , 5)
-    console.log(HashedPassword)
+   
 
     await userModel.create({
         email : email,
@@ -77,7 +77,9 @@ authRouter.post("/register" , async (req,res) => {
     })
     res.status(200).send("YOU ARE REGISTERED SUCCESFULLY ")
 }catch(err){
-    res.status(403).json({message : "error signing u up "})
+
+    console.log(err); 
+    res.status(500).json({ error: err.message });
 }
 
 })
@@ -162,7 +164,9 @@ authRouter.post("/forgot-password", async(req,res) => {
 
     res.status(200).json({message : ` heres your token ${resetToken}`})
 }catch(err) {
-    res.status(403).json({error : err})
+    console.log(err); 
+    res.status(500).json({ error: err.message });
+    
 }
 
 
@@ -234,7 +238,8 @@ authRouter.post("/admin/signup" , async (req,res) => {
     })
     res.status(200).send("YOU ARE REGISTERED SUCCESFULLY AS AN ADMIN")
 }catch(err){
-    res.status(403).json({message : "CAN'T REGISTER U IN AS ADMIN"})
+    console.log(err); 
+    res.status(500).json({ error: err.message });
 }
 
 })
@@ -275,10 +280,6 @@ authRouter.post("/admin/login" , async(req,res) => {
     }
 
 });
-
-
-
-
 
 
 

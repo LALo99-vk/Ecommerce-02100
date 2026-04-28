@@ -1,0 +1,17 @@
+ "name" : "SunScreen",
+  "description" : "Helps your skin ans proect from the sun and keeps you white",
+  "imageUrl" : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPxJCKO5KGy_36mFx2WC9lwLzJrvrcTTMxmA&s",
+  "price" : "600",
+  "category" : "Skin Products"
+
+
+
+   "name" : "Skincare",
+  "description" : "evey skincare product from every brancd should be present here"
+
+
+  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDc5ZTc3NThkNzVhMTk2OTUzY2IxMyIsImVtYWlsIjoibGFsb2Rhc0BnbWFpbC5jb20iLCJuYW1lIjoiTGFsbyIsImlhdCI6MTc3NzE0NDM3MCwiZXhwIjoxNzc3MTQ2MTcwfQ.B3veYljSAiaFkBOJ2vOjZBvxZJqpbX4YoZfz12FPGm0
+
+
+  "name" : "Leather-Belt",
+"price" : "200"

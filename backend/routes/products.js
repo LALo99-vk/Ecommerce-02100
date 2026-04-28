@@ -1,7 +1,6 @@
 const express = require("express")
 const Fuse = require("fuse.js");
-
-
+//fuse was used to make search filter easy even if user enters wring name 
 
 
 const {productModel} = require("../schema/db")
@@ -50,7 +49,7 @@ productRouter.get("/search" , async(req,res) => {
     const allProducts = await productModel.find({})
 
     if(search){
-
+//used for making sure even if user enter wrong name it should find 
         const fuse = new Fuse(allProducts , {
             keys : ["name"],
             threshold : 0.4
